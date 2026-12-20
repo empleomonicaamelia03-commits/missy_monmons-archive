@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { db, OWNER_EMAIL } from './supabase'
 
 // Fill these in with your own profile links; an icon only shows once its link is set.
-const INSTAGRAM_URL = ''
-const FACEBOOK_URL = ''
+const INSTAGRAM_URL = 'https://www.instagram.com/missy_monmon/'
+const FACEBOOK_URL = 'https://www.facebook.com/monica.empleo.2025/'
 
 const SEMESTERS = ['1st Semester', '2nd Semester', 'Summer']
 const PERIODS = ['Midterm', 'Finals']
