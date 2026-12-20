@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { db, OWNER_EMAIL } from './supabase'
 
 // Fill these in with your own profile links; an icon only shows once its link is set.
-const INSTAGRAM_URL = 'https://www.instagram.com/missy_monmon/'
-const FACEBOOK_URL = 'https://www.facebook.com/monica.empleo.2025'
+const INSTAGRAM_URL = ''
+const FACEBOOK_URL = ''
 
 const SEMESTERS = ['1st Semester', '2nd Semester', 'Summer']
 const PERIODS = ['Midterm', 'Finals']
@@ -38,7 +38,9 @@ function Note({ n }) {
         </a>
         <a
           className="btn ghost"
-          href={`mailto:${OWNER_EMAIL}?subject=${encodeURIComponent('Request access: ' + n.title)}`}
+          href={`mailto:${OWNER_EMAIL}?subject=${encodeURIComponent('Request access: ' + n.title)}&body=${encodeURIComponent(
+            `Hi! I'd like access to "${n.title}".\n\nMy name:\nThe Google account email I use for Google Docs:\n\nThank you!`
+          )}`}
         >
           Request access
         </a>
@@ -158,6 +160,25 @@ function PublicNotes() {
         )
       })}
     </>
+  )
+}
+
+/* ---------------- How to get access ---------------- */
+function AccessSteps() {
+  return (
+    <section className="access" aria-labelledby="accessTitle">
+      <h2 id="accessTitle">How to get access 🌸</h2>
+      <p className="lead">Thank you for visiting! 💖 My notes are private Google Docs, so please ask for access first. It only takes a minute.</p>
+      <ol>
+        <li>Press <strong>Open Google Doc</strong> under the note you'd like to read 📚. Google will show a page that says "You need access".</li>
+        <li>Please check the email under "You're signed in as" 📧, and switch accounts if it isn't the one you want to use.</li>
+        <li>Keep <strong>Viewer</strong> selected, kindly add your name in the message box 💌, then press <strong>Request access</strong>.</li>
+        <li>Please wait for my approval ✨ I'll approve it as soon as I can, and then you can open the same link again to read the note.</li>
+        <li>
+          Haven't heard back after a while? 🥺 No worries, please email me again! Press <strong>Request access</strong> under the note, or write to <a href={`mailto:${OWNER_EMAIL}`}>{OWNER_EMAIL}</a> with the note's title in the subject, and I'll gladly take another look 🌷
+        </li>
+      </ol>
+    </section>
   )
 }
 
@@ -404,6 +425,7 @@ export default function App() {
         ) : (
           <>
             <PublicNotes />
+            <AccessSteps />
             <TipJar />
           </>
         )}
