@@ -74,12 +74,11 @@ function PublicNotes() {
   // Years keep the order of their newest note; semesters follow the calendar; subjects are A to Z.
   const years = uniq(notes.map((n) => n.school_year))
   const sems = SEMESTERS.filter((s) => notes.some((n) => n.semester === s))
-  const subjects = uniq(notes.map((n) => n.subject)).sort((a, b) => a.localeCompare(b))
   const shown = notes.filter(
     (n) =>
       (!f.year || n.school_year === f.year) &&
       (!f.sem || n.semester === f.sem) &&
-      (!f.subject || n.subject === f.subject) &&
+      (!f.subject.trim() || n.subject.toLowerCase().includes(f.subject.trim().toLowerCase())) &&
       (!f.period || n.period === f.period) &&
       (!f.category || n.category === f.category)
   )
@@ -104,10 +103,7 @@ function PublicNotes() {
         </label>
         <label>
           Subject
-          <select value={f.subject} onChange={pick('subject')}>
-            <option value="">All subjects</option>
-            {subjects.map((x) => <option key={x}>{x}</option>)}
-          </select>
+          <input type="search" value={f.subject} onChange={pick('subject')} placeholder="Search subjects…" autoComplete="off" />
         </label>
         <label>
           Subject type
